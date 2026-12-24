@@ -608,6 +608,53 @@ h1, h2, h3 { line-height: 1.25; }
   border: 0;
 }
 
+/* Ảnh bìa + nút phát, hiện trước khi bấm xem video */
+.video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* cắt viền đen trên/dưới của ảnh bìa YouTube */
+}
+
+.video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 45px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .7);
+  transition: background .15s ease;
+}
+
+.video-play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.video-play:hover .video-play-icon,
+.video-play:focus-visible .video-play-icon { background: #f00; }
+
+.video-play:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
 .video-card h3 { margin: 12px 16px 0; font-size: 16.5px; color: var(--xanh-dam); }
 
 .card-actions { padding: 10px 16px 0; display: flex; justify-content: flex-end; }
