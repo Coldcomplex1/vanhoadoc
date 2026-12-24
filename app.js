@@ -788,6 +788,20 @@ async function themSachThuVien() {
 }
 
 /* ---------- 6d. VIDEO GIỚI THIỆU SÁCH ---------- */
+
+/** Thay ảnh bìa bằng trình phát YouTube khi người dùng bấm xem.
+    Trình phát rất nặng, nếu tải sẵn cho mọi video thì cả trang sẽ bị
+    đen khoảng 10 giây - nên chỉ tải cho đúng video được bấm. */
+function phatVideo(the, video) {
+  const khung = document.createElement("iframe");
+  khung.title = video.title;
+  khung.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  khung.allowFullscreen = true;
+  khung.src = `https://www.youtube.com/embed/${encodeURIComponent(video.youtubeId)}?autoplay=1&playsinline=1`;
+  the.querySelector(".video-play").replaceWith(khung);
+  khung.focus();
+}
+
 async function taiVideo() {
   const luoi = $("#videoList");
   luoi.innerHTML = '<p class="muted">⏳ Đang tải...</p>';
@@ -800,12 +814,13 @@ async function taiVideo() {
       the.className = "video-card card";
       the.innerHTML = `
         <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/${esc(video.youtubeId)}"
-                  title="${esc(video.title)}"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
+          <button type="button" class="video-play" aria-label="Phát video: ${esc(video.title)}">
+            <img src="https://i.ytimg.com/vi/${esc(video.youtubeId)}/hqdefault.jpg" alt="" decoding="async">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
         </div>
         <h3>${esc(video.title)}</h3>`;
+      the.querySelector(".video-play").addEventListener("click", () => phatVideo(the, video));
 
       if (nguoiDung?.role === "admin") {
         const hanhDong = document.createElement("div");
