@@ -617,6 +617,7 @@ h1, h2, h3 { line-height: 1.25; }
   padding: 0;
   border: 0;
   background: none;
+  overflow: hidden;
   cursor: pointer;
 }
 
@@ -625,6 +626,7 @@ h1, h2, h3 { line-height: 1.25; }
   width: 100%;
   height: 100%;
   object-fit: cover;   /* cắt viền đen trên/dưới của ảnh bìa YouTube */
+  transform: scale(1.02);   /* che nốt vệt đen mảnh còn sót ở mép */
 }
 
 .video-play-icon {
